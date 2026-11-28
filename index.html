@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>云上埭美｜漳州龙海埭美古村互动导览</title>
+  <meta name="description" content="从福建漳州龙海埭美古村的水岸出发，观看航拍影像、旋转前祠堂三维模型、浏览滨水工艺集市方案，并查看圆窗、入口与旗杆夹石的现状档案。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#17232e">
+  <link rel="canonical" href="https://zbw231066.github.io/">
+  <meta property="og:url" content="https://zbw231066.github.io/">
+  <meta property="og:image" content="https://zbw231066.github.io/assets/daimei-share.jpg">
+  <meta name="twitter:image" content="https://zbw231066.github.io/assets/daimei-share.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="云上埭美">
+  <meta property="og:title" content="云上埭美｜漳州龙海埭美古村互动导览">
+  <meta property="og:description" content="从福建漳州龙海埭美古村的水岸出发，观看航拍影像、旋转前祠堂三维模型、浏览滨水工艺集市方案，并查看圆窗、入口与旗杆夹石的现状档案。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="云上埭美｜漳州龙海埭美古村互动导览">
+  <meta name="twitter:description" content="从福建漳州龙海埭美古村的水岸出发，观看航拍影像、旋转前祠堂三维模型、浏览滨水工艺集市方案，并查看圆窗、入口与旗杆夹石的现状档案。">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="assets/site.bundle.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">云上埭美 <span>DAIMEI ONLINE</span></a>
+    <nav aria-label="章节导航">
+      <a href="#river">水岸</a><a href="#hall">前祠堂</a><a href="#market">集市</a><a href="#archive">档案</a><a href="#film">短片</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content wrap">
+        <p class="overline"><i></i> 福建漳州 · 埭美古村</p>
+        <h1 id="hero-title">云上埭美</h1>
+        <p class="hero-en" lang="en">Daimei Online</p>
+        <p class="hero-copy">沿水岸走近一座祠堂。抬头看屋脊，穿过天井，再回到河边看看工艺集市可以怎样发生。</p>
+        <div class="actions"><a class="button accent" href="#hall">旋转前祠堂模型</a><a class="button glass" href="#river">沿河浏览</a></div>
+      </div>
+      <div class="hero-credit">古厝与水岸 · 概念插画</div>
+    </section>
+    <section id="river" class="paper">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="overline"><i></i> RIVERSIDE</p><h2>沿水岸进入埭美</h2></div>
+          <p>无人机从桥头进入铺砖步道。点击节点跳到对应片段，观察河道、古厝与步行空间怎样并排展开。</p>
+        </div>
+        <div class="route-layout">
+          <figure class="route-film">
+            <video id="river-video" preload="metadata" controls playsinline poster="assets/flight-1-1.webp" src="assets/river-flight.mp4"></video>
+            <figcaption>第 1 段无人机实拍 · 沿河航线 · 固定镜头视角</figcaption>
+          </figure>
+          <div class="route-list" aria-label="沿河分段">
+            <button class="route active" type="button" data-time="1.67">
+              <img alt="" src="assets/flight-1-1.webp" loading="lazy"><span><small>1.67 秒</small><strong>桥头接入</strong><em>从桥面转向沿岸步道</em></span>
+            </button>
+            <button class="route" type="button" data-time="12.50">
+              <img alt="" src="assets/flight-1-3.webp" loading="lazy"><span><small>12.50 秒</small><strong>铺砖水岸</strong><em>观察集市拟选的沿河段</em></span>
+            </button>
+            <button class="route" type="button" data-time="23.88">
+              <img alt="" src="assets/flight-1-5.webp" loading="lazy"><span><small>23.88 秒</small><strong>拉高回望</strong><em>看河道与成排屋面的关系</em></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="hall" class="dark">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="overline"><i></i> ARCHITECTURAL STUDY</p><h2>读一座前祠堂</h2></div>
+          <p>拖动旋转，滚轮缩放。切换屋盖后，沿前厅、天井和后厅看清内部关系。点选部位可查看实地照片。</p>
+        </div>
+        <div class="hall-layout">
+          <div class="model-viewer" id="hall-viewer" aria-label="前祠堂三维模型" tabindex="0">
+            <img class="viewer-poster" src="assets/hall-v06-preview.webp" alt="前祠堂燕尾脊与木雕精细模型预览图">
+            <div class="viewer-tools">
+              <button type="button" class="toggle" id="roof-toggle" aria-pressed="false">隐藏屋盖</button>
+              <button type="button" class="toggle" id="hall-reset">复位视角</button>
+            </div>
+            <div class="viewer-note" id="hall-status" role="status">载入三维模型</div>
+            <div class="hotspots" id="hall-hotspots"></div>
+          </div>
+          <article class="hall-detail">
+            <div class="detail-options" aria-label="选择建筑部位">
+              <button type="button" data-part="gate" class="chip selected" aria-pressed="true">前厅</button>
+              <button type="button" data-part="court" class="chip" aria-pressed="false">天井</button>
+              <button type="button" data-part="ridge" class="chip" aria-pressed="false">燕尾脊</button>
+              <button type="button" data-part="rear" class="chip" aria-pressed="false">后厅</button>
+              <button type="button" data-part="wall" class="chip" aria-pressed="false">侧墙陈设</button>
+              <button type="button" data-part="entry" class="chip" aria-pressed="false">前檐挂饰</button>
+              <button type="button" data-part="beam" class="chip" aria-pressed="false">梁枋木雕</button>
+            </div>
+            <img id="part-img" src="assets/hall-photo.webp" alt="前祠堂入口、花窗与夹石">
+            <p id="part-credit" class="credit">EX-021 · 前祠堂实地照片</p>
+            <h3 id="part-title">前厅与中央入口</h3>
+            <p id="part-text">中央门洞、左右花窗与埕前夹石是识别这座前祠堂的几个线索。航拍中仍可用它们与地面照片对位。</p>
+          </article>
+        </div>
+        <p class="source-note">精细模型依据航拍第 2、3 段及屋脊、前檐与厅内木雕的近景照片。剪瓷、吊筒、透雕横枋和花鸟梁枋采用立体几何，法线和粗糙度贴图表现细小的材质起伏。雕刻深浅与尺寸按影像估算。</p>
+        <details class="capture" id="photo-3d">
+          <summary>查看前祠堂照片质感试样 <span>3D GAUSSIAN SPLATTING</span></summary>
+          <div class="capture-body">
+            <p>以第 2、3 段实拍为主训练的高斯泼溅。瓦面和前檐可近距离观察。背面、檐下和天井的影像覆盖有限。</p>
+            <div class="capture-view" id="capture-view">
+              <img src="assets/gaussian-preview.webp" alt="高斯泼溅重建的前祠堂斜视角" loading="lazy">
+              <button type="button" class="button accent" id="capture-open">载入三维试样</button>
+            </div>
+            <p class="credit" id="capture-status" role="status">试验渲染 · 适合从正面至屋顶斜视查看</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="market" class="market dark">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="overline"><i></i> PROPOSED CRAFT MARKET</p><h2>在河边遇见工艺</h2></div>
+          <p>以第 1 段视频的沿河铺砖带为设计原型。走近三处拟议展位，看一件构件如何从观察、试作走向交流。</p>
+        </div>
+        <div class="market-layout">
+          <div id="market-viewer" class="market-viewer" tabindex="0" aria-label="概念集市三维步行场景">
+            <img class="viewer-poster" src="assets/market-walk.webp" loading="lazy" alt="埭美滨水工艺集市新版三维场景">
+            <div class="market-start" id="market-start"><button type="button" class="button accent" id="market-open">进入集市</button></div>
+            <div class="market-dpad" aria-label="移动方向">
+              <button type="button" data-move="forward">前进</button><button type="button" data-move="back">后退</button>
+              <button type="button" data-move="left">左移</button><button type="button" data-move="right">右移</button>
+            </div>
+            <div class="viewer-note" id="market-status" role="status">设计方案 · 三维步行样板</div>
+          </div>
+          <aside class="market-guide">
+            <p class="credit">滨水工艺集市 · 方案体验</p>
+            <h3 id="stall-title">河岸通道</h3>
+            <p id="stall-text">展位沿靠厝一侧布置，中央留出连续的步行带。进入场景后，可按方向键或屏幕按钮移动，拖动旋转视线。</p>
+            <div class="stall-links" aria-label="定位到展位">
+              <button type="button" data-stall="0">构件观察</button>
+              <button type="button" data-stall="1">匠人示范</button>
+              <button type="button" data-stall="2">试作交流</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="archive" class="paper">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="overline"><i></i> FIELD ARCHIVE</p><h2>记录看得见的现状</h2></div>
+          <p>从现场照片选择三个位置，点击编号查看对应的 v06 模型特写和观察记录。</p>
+        </div>
+        <div class="archive-layout">
+          <div class="archive-photo">
+            <img loading="lazy" alt="前祠堂正面实拍" src="assets/hall-photo.webp">
+            <button class="marker record" type="button" data-record="0" aria-haspopup="dialog" aria-label="查看 1 左侧圆窗与蓝格墙绘" style="left:23.5%;top:60%">1</button>
+            <button class="marker record" type="button" data-record="1" aria-haspopup="dialog" aria-label="查看 2 中央入口及格扇" style="left:49.5%;top:53%">2</button>
+            <button class="marker record" type="button" data-record="2" aria-haspopup="dialog" aria-label="查看 3 埕前旗杆夹石" style="left:82%;top:76%">3</button>
+          </div>
+          <article class="archive-entry">
+            <p class="credit" id="record-id">EX-021 · 现状观察</p>
+            <h3 id="record-title">左侧圆窗与蓝格墙绘</h3>
+            <p id="record-text">记录蓝格墙绘、圆形窗框及相邻石裙的关系。</p>
+            <button id="record-preview" class="button accent" type="button" aria-haspopup="dialog">查看模型特写</button>
+            <p class="source-note">2015 年发布的照片可通过蓝色圆窗、门口两株苏铁和三段屋面与现状对位。具体拍摄时间与该处修缮记录仍待核实。</p>
+            <a href="https://visitfujian.pixnet.net/blog/posts/12182982796" target="_blank" rel="noreferrer">查看早期同址影像</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <dialog id="record-dialog" class="record-dialog" aria-labelledby="record-dialog-title">
+      <header>
+        <div><p class="credit">前祠堂 v06 · 照片判读模型</p><h3 id="record-dialog-title"></h3></div>
+        <form method="dialog"><button class="record-close" type="submit" aria-label="关闭特写" autofocus>×</button></form>
+      </header>
+      <img id="record-detail-image" alt="" decoding="async">
+      <p id="record-dialog-text"></p>
+      <nav aria-label="切换档案特写">
+        <button type="button" class="toggle" id="record-prev">上一处</button>
+        <span id="record-count" aria-live="polite"></span>
+        <button type="button" class="toggle" id="record-next">下一处</button>
+      </nav>
+    </dialog>
+    <section id="film" class="film dark">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="overline"><i></i> PROJECT FILM</p><h2>69 秒走进云上埭美</h2></div>
+          <p>四段无人机影像、前祠堂 v06 模型与集市概念图，从水岸进入村落，再从屋盖看向天井。</p>
+        </div>
+        <video controls playsinline preload="metadata" poster="assets/hero.webp" src="assets/daimei-story-v02.mp4"></video>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>云上埭美 · 互动展示样板</span><a href="#top">回到开头</a></div></footer>
+</body>
+</html>
