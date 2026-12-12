@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317232e'/%3E%3Cpath d='M3 6Q7 12 16 12T29 6L26 15L30 20H2L6 15Z' fill='%23d4736c'/%3E%3Cpath fill='%23f0e3c9' d='M6 21H26V26H21V23H11V26H6Z'/%3E%3C/svg%3E">
   <title>云上埭美｜漳州龙海埭美古村互动导览</title>
   <meta name="description" content="从福建漳州龙海埭美古村的水岸出发，观看航拍影像、旋转前祠堂三维模型、浏览滨水工艺集市方案，并查看圆窗、入口与旗杆夹石的现状档案。">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="云上埭美｜漳州龙海埭美古村互动导览">
   <meta name="twitter:description" content="从福建漳州龙海埭美古村的水岸出发，观看航拍影像、旋转前祠堂三维模型、浏览滨水工艺集市方案，并查看圆窗、入口与旗杆夹石的现状档案。">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="assets/site.bundle.js?v=hall-v07-materials"></script>
+  <link rel="stylesheet" href="site.css?v=hall-v08">
+  <script defer src="assets/site.bundle.js?v=hall-v08-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -71,14 +72,26 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="overline"><i></i> ARCHITECTURAL STUDY</p><h2>读一座前祠堂</h2></div>
-          <p>拖动旋转，滚轮缩放。切换屋盖后，沿前厅、天井和后厅看清内部关系。点选部位可查看实地照片。</p>
+          <p>拖动旋转，滚轮缩放。用「细看构件」近看花窗、宫灯与字匾，隐藏屋盖后可俯看天井和梁架。</p>
         </div>
         <div class="hall-layout">
           <div class="model-viewer" id="hall-viewer" aria-label="前祠堂三维模型" tabindex="0">
-            <img class="viewer-poster" src="assets/hall-v06-preview.webp?v=hall-v07" alt="前祠堂燕尾脊与木雕精细模型预览图">
+            <img class="viewer-poster" src="assets/hall-v08-preview.webp" alt="前祠堂 v08 斜视预览" loading="lazy" decoding="async">
             <div class="viewer-tools">
-              <button type="button" class="toggle" id="roof-toggle" aria-pressed="false">隐藏屋盖</button>
-              <button type="button" class="toggle" id="hall-reset">复位视角</button>
+              <button type="button" class="toggle" id="roof-toggle" disabled aria-pressed="false">隐藏屋盖</button>
+              <button type="button" class="toggle" id="hall-reset" disabled>复位视角</button>
+              <select class="toggle" id="hall-focus" aria-label="细看前祠堂构件" disabled>
+                <option value="">细看构件</option>
+                <option value="window">青白花窗</option>
+                <option value="lamp">木宫灯</option>
+                <option value="couplet">门口楹联</option>
+                <option value="east">孝字匾</option>
+                <option value="zhong">忠字匾</option>
+                <option value="west">廉字匾</option>
+                <option value="jie">節字匾</option>
+                <option value="drum">前厅大鼓</option>
+                <option value="altar">后厅横匾</option>
+              </select>
             </div>
             <div class="viewer-note" id="hall-status" role="status">载入三维模型</div>
             <div class="hotspots" id="hall-hotspots"></div>
@@ -99,7 +112,7 @@
             <p id="part-text">中央门洞、左右花窗与埕前夹石是识别这座前祠堂的几个线索。航拍中仍可用它们与地面照片对位。</p>
           </article>
         </div>
-        <p class="source-note">精细模型依据航拍第 2、3 段及屋脊、前檐与厅内木雕的近景照片。剪瓷、吊筒、透雕横枋和花鸟梁枋采用立体几何，法线和粗糙度贴图表现细小的材质起伏。雕刻深浅与尺寸按影像估算。</p>
+        <p class="source-note">前祠堂 v08 根据航拍与现场照片建模。圆窗、叠瓦和梁架保留立体构造，楹联、横匾取自实拍。装饰深度和构件尺寸按影像估算，供设计研究使用。</p>
         <details class="capture" id="photo-3d">
           <summary>查看前祠堂照片质感试样 <span>3D GAUSSIAN SPLATTING</span></summary>
           <div class="capture-body">
@@ -146,7 +159,7 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="overline"><i></i> FIELD ARCHIVE</p><h2>记录看得见的现状</h2></div>
-          <p>从现场照片选择三个位置，点击编号查看对应的 v06 模型特写和观察记录。</p>
+          <p>从现场照片选择三个位置，点击编号查看对应的 v08 模型特写和观察记录。</p>
         </div>
         <div class="archive-layout">
           <div class="archive-photo">
@@ -168,7 +181,7 @@
     </section>
     <dialog id="record-dialog" class="record-dialog" aria-labelledby="record-dialog-title">
       <header>
-        <div><p class="credit">前祠堂 v07 · 照片判读模型</p><h3 id="record-dialog-title"></h3></div>
+        <div><p class="credit">前祠堂 v08 · 照片判读模型</p><h3 id="record-dialog-title"></h3></div>
         <form method="dialog"><button class="record-close" type="submit" aria-label="关闭特写" autofocus>×</button></form>
       </header>
       <img id="record-detail-image" alt="" decoding="async">
@@ -183,9 +196,9 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="overline"><i></i> PROJECT FILM</p><h2>69 秒走进云上埭美</h2></div>
-          <p>四段无人机影像、前祠堂 v07 模型与集市概念图，从水岸进入村落，再从屋盖看向天井。</p>
+          <p>四段无人机影像、前祠堂 v08 模型与集市概念图，从水岸进入村落，再从屋盖看向天井。</p>
         </div>
-        <video controls playsinline preload="metadata" poster="assets/hero.webp" src="assets/daimei-story-v02.mp4?v=hall-v07"></video>
+        <video controls playsinline preload="metadata" poster="assets/hero.webp" src="assets/daimei-story-v08.mp4"></video>
       </div>
     </section>
   </main>
