@@ -41,3 +41,20 @@ body:has(.record-dialog[open]) {overflow:hidden}
 #hall-focus:focus-visible{outline:2px solid #dc7b8b;outline-offset:3px}
 #hall-viewer .toggle:disabled{opacity:.7;cursor:wait}
 @media(max-width:540px){#hall-viewer .viewer-tools{top:9px;left:9px;gap:5px;max-width:calc(100% - 18px)}#hall-viewer .toggle{padding:5px 7px;font-size:13px}}
+
+.market-actions{position:absolute;z-index:5;top:12px;left:12px;display:flex;gap:7px}
+.market-actions[hidden],.market-actions button[hidden]{display:none}
+.market-actions button{background:#12232fea;color:#f9ebd5;border:1px solid #f5dab077;border-radius:3px;font-size:14px;padding:8px 13px;min-height:38px;cursor:pointer}
+.market-actions button:hover,.market-actions button:focus-visible,#market-focus{background:#823d4e}
+.market-viewer.close-view .market-dpad{display:none}
+.market-viewer:focus-visible{outline:2px solid #e7b06d;outline-offset:3px}
+@media(max-width:700px){
+.market-viewer{min-height:370px}
+.market-actions{top:9px;left:9px}
+.market-dpad{right:8px;bottom:8px;gap:4px}
+.market-dpad button{min-width:53px;min-height:39px}
+.market-viewer .viewer-note{left:8px;max-width:calc(100% - 137px);font-size:12px}
+.market-viewer.close-view .viewer-note{max-width:calc(100% - 18px)}
+.market-guide .stall-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px}
+.market-guide .stall-links button{text-align:center;padding:9px 0}
+}

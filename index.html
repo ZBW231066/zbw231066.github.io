@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="云上埭美｜漳州龙海埭美古村互动导览">
   <meta name="twitter:description" content="从福建漳州龙海埭美古村的水岸出发，观看航拍影像、旋转前祠堂三维模型、浏览滨水工艺集市方案，并查看圆窗、入口与旗杆夹石的现状档案。">
-  <link rel="stylesheet" href="site.css?v=hall-v08">
-  <script defer src="assets/site.bundle.js?v=hall-v08-2"></script>
+  <link rel="stylesheet" href="site.css?v=market-v03-1">
+  <script defer src="assets/site.bundle.js?v=market-v03-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -130,12 +130,16 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="overline"><i></i> PROPOSED CRAFT MARKET</p><h2>在河边遇见工艺</h2></div>
-          <p>以第 1 段视频的沿河铺砖带为设计原型。走近三处拟议展位，看一件构件如何从观察、试作走向交流。</p>
+          <p>以第 1 段视频的沿河铺砖带为设计原型。沿着灯串走过三处拟议展位，从燕尾脊小样看到剪瓷花盘，再俯看一件未完成的拼贴。</p>
         </div>
         <div class="market-layout">
           <div id="market-viewer" class="market-viewer" tabindex="0" aria-label="概念集市三维步行场景">
-            <img class="viewer-poster" src="assets/market-walk.webp" loading="lazy" alt="埭美滨水工艺集市新版三维场景">
+            <img class="viewer-poster" src="assets/market-walk-v03.webp" loading="lazy" alt="暮色中的埭美滨水工艺集市，竹棚展位沿古厝排列，右侧是河道与移动摊车">
             <div class="market-start" id="market-start"><button type="button" class="button accent" id="market-open">进入集市</button></div>
+            <div class="market-actions" hidden>
+              <button type="button" id="market-reset">回到河岸</button>
+              <button type="button" id="market-focus" hidden>看工件</button>
+            </div>
             <div class="market-dpad" aria-label="移动方向">
               <button type="button" data-move="forward">前进</button><button type="button" data-move="back">后退</button>
               <button type="button" data-move="left">左移</button><button type="button" data-move="right">右移</button>
@@ -145,7 +149,7 @@
           <aside class="market-guide">
             <p class="credit">滨水工艺集市 · 方案体验</p>
             <h3 id="stall-title">河岸通道</h3>
-            <p id="stall-text">展位沿靠厝一侧布置，中央留出连续的步行带。进入场景后，可按方向键或屏幕按钮移动，拖动旋转视线。</p>
+            <p id="stall-text">展位沿靠厝一侧布置，中央留出连续的步行带。选择下方展位可以直达摊前，再点「看工件」查看桌面细节。</p>
             <div class="stall-links" aria-label="定位到展位">
               <button type="button" data-stall="0">构件观察</button>
               <button type="button" data-stall="1">匠人示范</button>
