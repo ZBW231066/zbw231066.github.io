@@ -437,7 +437,7 @@ const observer=new IntersectionObserver(([e])=>{
  clearTimeout(timer);if(e.isIntersecting)timer=setTimeout(warmHall,location.hash==='#market'?520:175)
 });
 observer.observe(hallViewer);
-document.querySelectorAll('a[href="#hall"]').forEach(a=>a.addEventListener('click',warmHall));
+document.querySelectorAll('a[href="#hall"]:not(#doorway)').forEach(a=>a.addEventListener('click',warmHall));
 if(location.hash==='#hall')warmHall();
 
 
@@ -963,31 +963,6 @@ function guideD(){
 new MutationObserver(guideD).observe(hallViewer,{attributes:true,attributeFilter:['data-view']});
 
 
-// 09G. The cover only decodes photographs and a rendered still. No GLB preload.
-const journals=[
- ['前祠堂','实景摄影','云上埭美','Daimei, between water and sky','沿着翘起的燕尾，走进两进厅堂。','进入前祠堂','#hall','屋脊'],
- ['环村水系','概念插画','水绕红厝','A village held by water','从桥头望向成排的红瓦，沿河走一段。','看航拍','#river','水岸'],
- ['滨水集市','三维提案','河埠暮集','Lanterns along the quay','灯下看一件手艺，转身就是河。','逛夜市','#market','暮集']
-];
-let leafIndex=0;
-const cover=byId('top'),leaves=[...cover.querySelectorAll('[data-leaf]')];
-function leafTurn(i){
- const v=leafIndex=(i+3)%3, [title,credit,name,en,text,link,ref]=journals[v];
- cover.dataset.leafIndex=String(v);
- byId('hero-title').textContent=name;byId('cover-en').textContent=en;
- byId('cover-copy').textContent=text;
- byId('doorway').href=ref;byId('doorway').querySelector('span').textContent=link;
- byId('cover-credit').textContent=title+'　/　'+credit;
- byId('folio').textContent='0'+(v+1);
- leaves.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===v)));
-}
-leaves.forEach((el,i)=>el.onclick=()=>leafTurn(i));
-byId('backE').onclick=()=>leafTurn(leafIndex-1);
-byId('nextE').onclick=()=>leafTurn(leafIndex+1);
-let touchE=null;
-cover.addEventListener('touchstart',e=>{touchE=e.touches.length===1?e.touches[0]:null},{passive:true});
-cover.addEventListener('touchend',e=>{if(!touchE)return;const t=e.changedTouches[0],dx=t.clientX-touchE.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-touchE.clientY)*1.6)leafTurn(leafIndex+(dx<0?1:-1));touchE=null},{passive:true});
-cover.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();leafTurn(leafIndex+(e.key==='ArrowRight'?1:-1))}};
 const barE=document.querySelector('.topbar');
 const rollE=()=>barE.classList.toggle('paperE',scrollY>Math.min(80,innerHeight*.12));
 addEventListener('scroll',rollE,{passive:true});rollE();
@@ -1038,3 +1013,9 @@ for(const step of [-1,1])byId(step===1?'fieldNext':'fieldPrev').onclick=()=>{
 };
 field.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();byId(e.key==='ArrowRight'?'fieldNext':'fieldPrev').click()}};
 
+
+document.getElementById('doorway').addEventListener('click',e=>{
+ if(e.currentTarget.hash==='#hall') warmHall();
+ if(e.currentTarget.hash==='#market') prepareMarket();
+});
+window.dispatchEvent(new Event('daimei-ready'));

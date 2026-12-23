@@ -22,9 +22,14 @@
   <meta name="twitter:description" content="从福建漳州龙海埭美古村的水岸出发，观看航拍影像、旋转前祠堂三维模型、浏览滨水工艺集市方案，并查看圆窗、入口与旗杆夹石的现状档案。">
   <link rel="stylesheet" href="site.css?v=hall-09g">
   <script type="importmap">{"imports": {"three": "./assets/vendor/build/three.module.min.js", "three/addons/": "./assets/vendor/examples/jsm/"}}</script>
-  <script type="module">
-    await import('./assets/site-v09.js');
-  </script>
+  <link rel="modulepreload" href="./assets/site-v09.js?r=09g1">
+  <link rel="modulepreload" href="./assets/vendor/build/three.core.min.js">
+  <link rel="modulepreload" href="./assets/vendor/build/three.module.min.js">
+  <link rel="modulepreload" href="./assets/vendor/examples/jsm/controls/OrbitControls.js">
+  <link rel="modulepreload" href="./assets/vendor/examples/jsm/libs/meshopt_decoder.module.js">
+  <link rel="modulepreload" href="./assets/vendor/examples/jsm/loaders/GLTFLoader.js">
+  <link rel="modulepreload" href="./assets/vendor/examples/jsm/utils/BufferGeometryUtils.js">
+  <script type="module" src="./assets/site-v09.js?r=09g1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -53,6 +58,49 @@
 <button data-leaf="1" aria-pressed="false"><span>水岸</span></button>
 <button data-leaf="2" aria-pressed="false"><span>暮集</span></button>
 </div></div></section>
+<script>
+(()=>{
+const byId=id=>document.getElementById(id);
+// 09G. The cover only decodes photographs and a rendered still. No GLB preload.
+const journals=[
+ ['前祠堂','实景摄影','云上埭美','Daimei, between water and sky','沿着翘起的燕尾，走进两进厅堂。','进入前祠堂','#hall','屋脊'],
+ ['环村水系','概念插画','水绕红厝','A village held by water','从桥头望向成排的红瓦，沿河走一段。','看航拍','#river','水岸'],
+ ['滨水集市','三维提案','河埠暮集','Lanterns along the quay','灯下看一件手艺，转身就是河。','逛夜市','#market','暮集']
+];
+let leafIndex=0;
+const cover=byId('top'),leaves=[...cover.querySelectorAll('[data-leaf]')];
+function leafTurn(i){
+ const v=leafIndex=(i+3)%3, [title,credit,name,en,text,link,ref]=journals[v];
+ cover.dataset.leafIndex=String(v);
+ byId('hero-title').textContent=name;byId('cover-en').textContent=en;
+ byId('cover-copy').textContent=text;
+ byId('doorway').href=ref;byId('doorway').querySelector('span').textContent=link;
+ byId('cover-credit').textContent=title+'　/　'+credit;
+ byId('folio').textContent='0'+(v+1);
+ leaves.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===v)));
+}
+leaves.forEach((el,i)=>el.onclick=()=>leafTurn(i));
+byId('backE').onclick=()=>leafTurn(leafIndex-1);
+byId('nextE').onclick=()=>leafTurn(leafIndex+1);
+let touchE=null;
+cover.addEventListener('touchstart',e=>{touchE=e.touches.length===1?e.touches[0]:null},{passive:true});
+cover.addEventListener('touchend',e=>{if(!touchE)return;const t=e.changedTouches[0],dx=t.clientX-touchE.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-touchE.clientY)*1.6)leafTurn(leafIndex+(dx<0?1:-1));touchE=null},{passive:true});
+cover.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();leafTurn(leafIndex+(e.key==='ArrowRight'?1:-1))}};
+
+let pending;
+const defer=e=>{
+ const button=e.target.closest('button');
+ if(!button||button.closest('.hero'))return;
+ e.preventDefault();e.stopImmediatePropagation();pending=button;
+};
+document.addEventListener('click',defer,true);
+window.addEventListener('daimei-ready',()=>{
+ document.removeEventListener('click',defer,true);
+ document.documentElement.dataset.ready='09g';
+ if(pending&&pending.getClientRects().length) pending.click();
+},{once:true});
+})();
+</script>
 <section id="river" class="paper">
       <div class="wrap">
         <div class="section-head">
